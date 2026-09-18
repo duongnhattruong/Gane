@@ -1,437 +1,833 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tank Shooter (By Truong Duong)</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Tuyển Dụng Chi Nhánh</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-hover: #1e3a8a;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #1f2937;
-      color: white;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-    .game-wrapper {
-      text-align: center;
-    }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px 10px;
+            display: flex;
+            justify-content: center;
+        }
 
-    h1 {
-      margin-bottom: 10px;
-      font-size: 28px;
-    }
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+        }
 
-    .info {
-      margin-bottom: 10px;
-      font-size: 16px;
-    }
+        .header {
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e2e8f0;
+        }
 
-    canvas {
-      background: #3f6212;
-      border: 4px solid #111827;
-      border-radius: 10px;
-      display: block;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-    }
+        .header h1 {
+            font-size: 22px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
 
-    .guide {
-      margin-top: 10px;
-      color: #d1d5db;
-      font-size: 14px;
-    }
+        .header p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
 
-    button {
-      margin-top: 12px;
-      padding: 8px 16px;
-      border: none;
-      border-radius: 8px;
-      background: #f59e0b;
-      color: #111827;
-      font-weight: bold;
-      cursor: pointer;
-    }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 24px;
+        }
 
-    button:hover {
-      background: #fbbf24;
-    }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
-    .mobile-controls {
-      display: none;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      margin-top: 12px;
-    }
+        .field label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
 
-    .control-btn {
-      width: 70px;
-      height: 55px;
-      border-radius: 14px;
-      font-size: 22px;
-      user-select: none;
-      touch-action: none;
-    }
+        input, select {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            background: #ffffff;
+            transition: border-color 0.15s ease;
+        }
 
-    .control-btn.fire {
-      width: 90px;
-      background: #ef4444;
-      color: white;
-    }
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.1);
+        }
 
-    @media (max-width: 850px) {
-      canvas {
-        width: 95vw;
-        height: auto;
-      }
+        .category-header {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 24px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
 
-      .mobile-controls {
-        display: flex;
-      }
-    }
-  </style>
+        .section-box {
+            margin-bottom: 20px;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .box-blue { background-color: #eff6ff; border-color: #bfdbfe; }
+        .box-blue .section-title { color: #1d4ed8; }
+
+        .box-red { background-color: #fef2f2; border-color: #fecaca; }
+        .box-red .section-title { color: #b91c1c; }
+
+        .box-green { background-color: #f0fdf4; border-color: #bbf7d0; }
+        .box-green .section-title { color: #15803d; }
+
+        .box-teal { background-color: #f0fdfa; border-color: #99f6e4; }
+        .box-teal .section-title { color: #0f766e; }
+
+        .box-purple { background-color: #faf5ff; border-color: #e9d5ff; }
+        .box-purple .section-title { color: #7e22ce; }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .zero-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            background: #ffffff;
+            padding: 4px 8px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .zero-toggle input {
+            cursor: pointer;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 12px;
+            background: #ffffff;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 2px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        td input, td select {
+            width: 100%;
+            font-size: 13px;
+            padding: 6px 8px;
+        }
+
+        .btn {
+            padding: 7px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-add-blue { background-color: #dbeafe; color: #1d4ed8; }
+        .btn-add-blue:hover:not(:disabled) { background-color: #bfdbfe; }
+
+        .btn-add-red { background-color: #fee2e2; color: #b91c1c; }
+        .btn-add-red:hover:not(:disabled) { background-color: #fecaca; }
+
+        .btn-add-green { background-color: #dcfce7; color: #15803d; }
+        .btn-add-green:hover:not(:disabled) { background-color: #bbf7d0; }
+
+        .btn-add-teal { background-color: #ccfbf1; color: #0f766e; }
+        .btn-add-teal:hover:not(:disabled) { background-color: #99f6e4; }
+
+        .btn-add-purple { background-color: #f3e8ff; color: #7e22ce; }
+        .btn-add-purple:hover:not(:disabled) { background-color: #e9d5ff; }
+
+        .btn-del {
+            background-color: #fee2e2;
+            color: #991b1b;
+            padding: 5px 8px;
+            font-size: 11px;
+        }
+        .btn-del:hover { background-color: #fecaca; }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 15px;
+            padding: 10px 24px;
+            border-radius: 8px;
+        }
+        .btn-submit:hover { background-color: var(--primary-hover); }
+
+        .footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .row-num {
+            text-align: center;
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 30px;
+        }
+
+        .disabled-box {
+            opacity: 0.6;
+        }
+        .disabled-box .table-wrapper {
+            display: none;
+        }
+        .zero-badge {
+            display: none;
+            padding: 10px;
+            font-size: 13px;
+            color: #475569;
+            font-style: italic;
+            background: #ffffff;
+            border-radius: 6px;
+            border: 1px dashed #cbd5e1;
+            margin-bottom: 12px;
+        }
+        .disabled-box .zero-badge {
+            display: block;
+        }
+    </style>
 </head>
 <body>
-  <div class="game-wrapper">
-    <h1>Tank Shooter (By Truong Duong)</h1>
-    <div class="info">
-      Score: <span id="score">0</span> |
-      Status: <span id="health">Alive</span>
-    </div>
-    <canvas id="gameCanvas" width="800" height="500"></canvas>
 
-    <div class="mobile-controls">
-      <button class="control-btn" id="leftBtn">←</button>
-      <button class="control-btn fire" id="fireBtn">Bắn</button>
-      <button class="control-btn" id="rightBtn">→</button>
+<div class="container">
+    <div class="header">
+        <h1>Báo Cáo Tuyển Dụng Chi Nhánh</h1>
+        <p>Báo cáo tình hình biến động xe và tuyển dụng. Tích vào ô "Không có phát sinh (0)" nếu mục đó không có dữ liệu.</p>
     </div>
 
-    <div class="guide">Máy tính: A/D hoặc ←/→ để di chuyển, Space để bắn. Điện thoại: dùng nút bên dưới.</div>
-    <button onclick="restartGame()">Restart Game</button>
-  </div>
+    <form id="branchReportForm">
+        <div class="form-grid">
+            <div class="field">
+                <label for="branch">Chi Nhánh (*)</label>
+                <select id="branch" required>
+                    <option value="">-- Chọn chi nhánh --</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Cần Thơ">Công ty CPDV vận tải xanh BUTL - Chi nhánh Cần Thơ</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Vĩnh Long">Công ty CPDV vận tải xanh BUTL - Chi nhánh Vĩnh Long</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Cao Lãnh">Công ty CPDV vận tải xanh BUTL - Chi nhánh Cao Lãnh</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Long An">Công ty CPDV vận tải xanh BUTL - Chi nhánh Long An</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Mỹ Tho">Công ty CPDV vận tải xanh BUTL - Chi nhánh Mỹ Tho</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh An Giang">Công ty CPDV vận tải xanh BUTL - Chi nhánh An Giang</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Phú Quốc">Công ty CPDV vận tải xanh BUTL - Chi nhánh Phú Quốc</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Cà Mau">Công ty CPDV vận tải xanh BUTL - Chi nhánh Cà Mau</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Hồ Chí Minh">Công ty CPDV vận tải xanh BUTL - Chi nhánh Hồ Chí Minh</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Hà Nội">Công ty CPDV vận tải xanh BUTL - Chi nhánh Hà Nội</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Thái Nguyên">Công ty CPDV vận tải xanh BUTL - Chi nhánh Thái Nguyên</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Đà Nẵng">Công ty CPDV vận tải xanh BUTL - Chi nhánh Đà Nẵng</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Bắc Ninh">Công ty CPDV vận tải xanh BUTL - Chi nhánh Bắc Ninh</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Hải Phòng">Công ty CPDV vận tải xanh BUTL - Chi nhánh Hải Phòng</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Hưng Yên">Công ty CPDV vận tải xanh BUTL - Chi nhánh Hưng Yên</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Quảng Ninh">Công ty CPDV vận tải xanh BUTL - Chi nhánh Quảng Ninh</option>
+                    <option value="Công ty CPDV vận tải xanh BUTL - Chi nhánh Nghệ An">Công ty CPDV vận tải xanh BUTL - Chi nhánh Nghệ An</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Huế">Công ty CPDV vận tải BSHIP - Chi nhánh Huế</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Khánh Hòa">Công ty CPDV vận tải BSHIP - Chi nhánh Khánh Hòa</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Gia Lai">Công ty CPDV vận tải BSHIP - Chi nhánh Gia Lai</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Quảng Ngãi">Công ty CPDV vận tải BSHIP - Chi nhánh Quảng Ngãi</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Lâm Đồng">Công ty CPDV vận tải BSHIP - Chi nhánh Lâm Đồng</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Đăk Lăk">Công ty CPDV vận tải BSHIP - Chi nhánh Đăk Lăk</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Phú Yên">Công ty CPDV vận tải BSHIP - Chi nhánh Phú Yên</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Hòa Thành">Công ty CPDV vận tải BSHIP - Chi nhánh Hòa Thành</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Vũng Tàu">Công ty CPDV vận tải BSHIP - Chi nhánh Vũng Tàu</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Đồng Nai">Công ty CPDV vận tải BSHIP - Chi nhánh Đồng Nai</option>
+                    <option value="Công ty CPDV vận tải BSHIP - Chi nhánh Biên Hòa">Công ty CPDV vận tải BSHIP - Chi nhánh Biên Hòa</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="reportDate">Ngày Báo Cáo (*)</label>
+                <input type="date" id="reportDate" required>
+            </div>
+        </div>
 
-  <script>
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
-    const scoreEl = document.getElementById("score");
-    const healthEl = document.getElementById("health");
+        <!-- DANH MỤC I: XE -->
+        <div class="category-header">I. Xe</div>
 
-    const keys = {};
-    let moveLeft = false;
-    let moveRight = false;
-    let bullets = [];
-    let enemies = [];
-    let particles = [];
-    let score = 0;
-    let health = 1;
-    let gameOver = false;
-    let enemyTimer = 0;
+        <!-- 1. Thuê xe -->
+        <div class="section-box box-blue" id="box-thueXe">
+            <div class="section-title">
+                <span>1. Thuê xe</span>
+                <label class="zero-toggle">
+                    <input type="checkbox" onchange="toggleZeroSection('thueXe', this.checked, addThueXeRow)"> Không có phát sinh (0)
+                </label>
+            </div>
+            <div class="zero-badge">Hôm nay không có tài xế thuê xe.</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px; text-align: center;">#</th>
+                            <th style="min-width: 160px;">Họ Tên</th>
+                            <th style="min-width: 120px;">SĐT</th>
+                            <th style="min-width: 150px;">Nguồn Giới Thiệu</th>
+                            <th style="min-width: 190px;">Hình Thức Thuê</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="thueXeRows"></tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-add-blue btn-add" onclick="addThueXeRow()">+ Thêm Dòng Thuê Xe</button>
+        </div>
 
-    const player = {
-      x: canvas.width / 2 - 25,
-      y: canvas.height - 75,
-      width: 50,
-      height: 45,
-      speed: 6
-    };
+        <!-- 2. Trả xe -->
+        <div class="section-box box-red" id="box-traXe">
+            <div class="section-title">
+                <span>2. Trả xe</span>
+                <label class="zero-toggle">
+                    <input type="checkbox" onchange="toggleZeroSection('traXe', this.checked, addTraXeRow)"> Không có phát sinh (0)
+                </label>
+            </div>
+            <div class="zero-badge">Hôm nay không có tài xế trả xe.</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px; text-align: center;">#</th>
+                            <th style="min-width: 160px;">Họ Tên</th>
+                            <th style="min-width: 120px;">SĐT</th>
+                            <th style="min-width: 190px;">Hình Thức Trước Đó</th>
+                            <th style="min-width: 200px;">Lý Do Trả Xe</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="traXeRows"></tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-add-red btn-add" onclick="addTraXeRow()">+ Thêm Dòng Trả Xe</button>
+        </div>
 
-    document.addEventListener("keydown", function (e) {
-      keys[e.code] = true;
+        <!-- DANH MỤC II: PLATFORM -->
+        <div class="category-header">II. Platform</div>
 
-      if (e.code === "Space") {
-        e.preventDefault();
-        shoot();
-      }
-    });
+        <!-- 1. Hợp tác Platform -->
+        <div class="section-box box-green" id="box-hopTacPf">
+            <div class="section-title">
+                <span>1. Hợp tác Platform </span>
+                <label class="zero-toggle">
+                    <input type="checkbox" onchange="toggleZeroSection('hopTacPf', this.checked, addHopTacPfRow)"> Không có phát sinh (0)
+                </label>
+            </div>
+            <div class="zero-badge">Hôm nay không có tài xế mới hợp tác Platform.</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px; text-align: center;">#</th>
+                            <th style="min-width: 160px;">Họ Tên</th>
+                            <th style="min-width: 120px;">SĐT</th>
+                            <th style="min-width: 150px;">Nguồn Giới Thiệu</th>
+                            <th style="min-width: 180px;">Gói Hợp Tác</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="hopTacPfRows"></tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-add-green btn-add" onclick="addHopTacPfRow()">+ Thêm Dòng Hợp Tác</button>
+        </div>
 
-    document.addEventListener("keyup", function (e) {
-      keys[e.code] = false;
-    });
+        <!-- 2. Ngưng Platform -->
+        <div class="section-box box-red" id="box-ngungPf">
+            <div class="section-title">
+                <span>2. Ngưng Platform</span>
+                <label class="zero-toggle">
+                    <input type="checkbox" onchange="toggleZeroSection('ngungPf', this.checked, addNgungPfRow)"> Không có phát sinh (0)
+                </label>
+            </div>
+            <div class="zero-badge">Hôm nay không có tài xế ngưng Platform.</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px; text-align: center;">#</th>
+                            <th style="min-width: 160px;">Họ Tên</th>
+                            <th style="min-width: 120px;">SĐT</th>
+                            <th style="min-width: 200px;">Lý Do Ngưng</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="ngungPfRows"></tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-add-red btn-add" onclick="addNgungPfRow()">+ Thêm Dòng Ngưng Platform</button>
+        </div>
 
-    const leftBtn = document.getElementById("leftBtn");
-    const rightBtn = document.getElementById("rightBtn");
-    const fireBtn = document.getElementById("fireBtn");
+        <!-- 3. Chuyển đổi từ Thuê xe sang Platform -->
+        <div class="section-box box-teal" id="box-chuyenDoiPf">
+            <div class="section-title">
+                <span>3. Chuyển đổi (TX Thuê xe ➔ Platform)</span>
+                <label class="zero-toggle">
+                    <input type="checkbox" onchange="toggleZeroSection('chuyenDoiPf', this.checked, addChuyenDoiPfRow)"> Không có phát sinh (0)
+                </label>
+            </div>
+            <div class="zero-badge">Hôm nay không có tài xế thuê xe chuyển sang Platform.</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px; text-align: center;">#</th>
+                            <th style="min-width: 160px;">Họ Tên</th>
+                            <th style="min-width: 120px;">SĐT</th>
+                            <th style="min-width: 200px;">Chính sách trước chuyển đổi</th>
+                            <th style="min-width: 200px;">Chính sách sau chuyển đổi</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="chuyenDoiPfRows"></tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-add-teal btn-add" onclick="addChuyenDoiPfRow()">+ Thêm Dòng Chuyển Đổi</button>
+        </div>
 
-    function holdButton(button, onStart, onEnd) {
-      button.addEventListener("touchstart", function (e) {
-        e.preventDefault();
-        onStart();
-      });
+        <!-- DANH MỤC III: THAM KHẢO CHÍNH SÁCH -->
+        <div class="category-header">III. Tham khảo chính sách</div>
 
-      button.addEventListener("touchend", function (e) {
-        e.preventDefault();
-        onEnd();
-      });
+        <div class="section-box box-purple" id="box-thamKhao">
+            <div class="section-title">
+                <span>Danh Sách Tham Khảo Chính Sách</span>
+                <label class="zero-toggle">
+                    <input type="checkbox" onchange="toggleZeroSection('thamKhao', this.checked, addThamKhaoRow)"> Không có phát sinh (0)
+                </label>
+            </div>
+            <div class="zero-badge">Hôm nay không có người liên hệ tham khảo.</div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 30px; text-align: center;">#</th>
+                            <th style="min-width: 160px;">Họ Tên</th>
+                            <th style="min-width: 120px;">SĐT</th>
+                            <th style="min-width: 150px;">Nguồn</th>
+                            <th style="min-width: 180px;">Nội Dung Tham Khảo</th>
+                            <th style="width: 50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="thamKhaoRows"></tbody>
+                </table>
+            </div>
+            <button type="button" class="btn btn-add-purple btn-add" onclick="addThamKhaoRow()">+ Thêm Dòng Tham Khảo</button>
+        </div>
 
-      button.addEventListener("mousedown", onStart);
-      button.addEventListener("mouseup", onEnd);
-      button.addEventListener("mouseleave", onEnd);
+        <div class="footer-actions">
+            <button type="submit" class="btn btn-submit">Lưu Báo Cáo</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('reportDate').valueAsDate = new Date();
+
+    const SOURCE_OPTIONS = `
+        <option value="">-- Chọn nguồn --</option>
+        <option value="FB">FB</option>
+        <option value="ZALO">ZALO</option>
+        <option value="TXGT">TXGT</option>
+        <option value="TX CŨ">TX CŨ</option>
+        <option value="BẠN BÈ GT">BẠN BÈ GT</option>
+        <option value="KHÁC">KHÁC</option>
+    `;
+
+    // 8 chính sách thuê xe (dùng cho Thuê xe, Trả xe, và Chính sách trước chuyển đổi)
+    const VEHICLE_RENT_TYPES = `
+        <option value="">-- Chọn chính sách --</option>
+        <option value="KPI">KPI</option>
+        <option value="Thuê xe hợp tác app">Thuê xe hợp tác app</option>
+        <option value="Thuê xe chiếc 2">Thuê xe chiếc 2</option>
+        <option value="Phân chia bậc thang">Phân chia bậc thang</option>
+        <option value="Khoán ODO">Khoán ODO</option>
+        <option value="Thuê xe 39k">Thuê xe 39k</option>
+        <option value="Thuê xe 35k">Thuê xe 35k</option>
+        <option value="Chính sách sinh viên">Chính sách sinh viên</option>
+    `;
+
+    // 3 gói Platform (dùng cho Hợp tác Platform và Chính sách sau chuyển đổi)
+    const PF_PARTNER_TYPES = `
+        <option value="">-- Chọn gói Platform --</option>
+        <option value="Hợp tác app - Xe máy điện">Hợp tác app - Xe máy điện</option>
+        <option value="Hợp tác app - Xe xăng">Hợp tác app - Xe xăng</option>
+        <option value="Hợp tác app - Nhân viên">Hợp tác app - Nhân viên</option>
+    `;
+
+    const REASON_OPTIONS = `
+        <option value="">-- Chọn lý do --</option>
+        <option value="CHUYỂN PLF">CHUYỂN PLF</option>
+        <option value="THU XE DO NỢ">THU XE DO NỢ</option>
+        <option value="CÓ CÔNG VIỆC KHÁC">CÓ CÔNG VIỆC KHÁC</option>
+        <option value="THU NHẬP KĐKV">THU NHẬP KĐKV</option>
+        <option value="KHÔNG CÓ THỜI GIAN CHẠY">KHÔNG CÓ THỜI GIAN CHẠY</option>
+        <option value="LÝ DO KHÁC">LÝ DO KHÁC</option>
+    `;
+
+    function toggleZeroSection(sectionKey, isZero, addRowFunc) {
+        const box = document.getElementById(`box-${sectionKey}`);
+        const tbody = document.getElementById(`${sectionKey}Rows`);
+        const addBtn = box.querySelector('.btn-add');
+
+        if (isZero) {
+            box.classList.add('disabled-box');
+            addBtn.disabled = true;
+            tbody.innerHTML = '';
+        } else {
+            box.classList.remove('disabled-box');
+            addBtn.disabled = false;
+            if (tbody.children.length === 0) {
+                addRowFunc();
+            }
+        }
     }
 
-    holdButton(leftBtn, function () {
-      moveLeft = true;
-    }, function () {
-      moveLeft = false;
-    });
-
-    holdButton(rightBtn, function () {
-      moveRight = true;
-    }, function () {
-      moveRight = false;
-    });
-
-    fireBtn.addEventListener("touchstart", function (e) {
-      e.preventDefault();
-      shoot();
-    });
-
-    fireBtn.addEventListener("click", shoot);
-
-    function drawTank(tank, color, direction = "up") {
-      ctx.fillStyle = color;
-      ctx.fillRect(tank.x, tank.y + 15, tank.width, tank.height - 15);
-
-      ctx.fillStyle = "#111827";
-      ctx.fillRect(tank.x - 5, tank.y + 20, 8, tank.height - 20);
-      ctx.fillRect(tank.x + tank.width - 3, tank.y + 20, 8, tank.height - 20);
-
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(tank.x + tank.width / 2, tank.y + 25, 15, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#e5e7eb";
-      if (direction === "up") {
-        ctx.fillRect(tank.x + tank.width / 2 - 4, tank.y, 8, 25);
-      } else {
-        ctx.fillRect(tank.x + tank.width / 2 - 4, tank.y + 35, 8, 25);
-      }
+    function addThueXeRow() {
+        const tbody = document.getElementById('thueXeRows');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="row-num"></td>
+            <td><input type="text" class="tx-name" placeholder="Họ tên"></td>
+            <td><input type="tel" class="tx-phone" placeholder="Số điện thoại"></td>
+            <td><select class="tx-source">${SOURCE_OPTIONS}</select></td>
+            <td><select class="tx-type">${VEHICLE_RENT_TYPES}</select></td>
+            <td style="text-align: center;"><button type="button" class="btn btn-del" onclick="deleteRow(this, 'thueXeRows')">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+        reindexRows('thueXeRows');
     }
 
-    function shoot() {
-      if (gameOver) return;
-
-      bullets.push({
-        x: player.x + player.width / 2 - 4,
-        y: player.y,
-        width: 8,
-        height: 14,
-        speed: 8
-      });
+    function addTraXeRow() {
+        const tbody = document.getElementById('traXeRows');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="row-num"></td>
+            <td><input type="text" class="tra-name" placeholder="Họ tên"></td>
+            <td><input type="tel" class="tra-phone" placeholder="Số điện thoại"></td>
+            <td><select class="tra-prev-type">${VEHICLE_RENT_TYPES}</select></td>
+            <td><select class="tra-reason">${REASON_OPTIONS}</select></td>
+            <td style="text-align: center;"><button type="button" class="btn btn-del" onclick="deleteRow(this, 'traXeRows')">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+        reindexRows('traXeRows');
     }
 
-    function createEnemy() {
-      const size = 45;
-      enemies.push({
-        x: Math.random() * (canvas.width - size),
-        y: -size,
-        width: size,
-        height: size,
-        speed: 1.5 + Math.random() * 1.8
-      });
+    function addHopTacPfRow() {
+        const tbody = document.getElementById('hopTacPfRows');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="row-num"></td>
+            <td><input type="text" class="htpf-name" placeholder="Họ tên"></td>
+            <td><input type="tel" class="htpf-phone" placeholder="Số điện thoại"></td>
+            <td><select class="htpf-source">${SOURCE_OPTIONS}</select></td>
+            <td><select class="htpf-type">${PF_PARTNER_TYPES}</select></td>
+            <td style="text-align: center;"><button type="button" class="btn btn-del" onclick="deleteRow(this, 'hopTacPfRows')">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+        reindexRows('hopTacPfRows');
     }
 
-    function createExplosion(x, y) {
-      for (let i = 0; i < 15; i++) {
-        particles.push({
-          x,
-          y,
-          size: Math.random() * 5 + 2,
-          speedX: Math.random() * 6 - 3,
-          speedY: Math.random() * 6 - 3,
-          life: 25
+    function addNgungPfRow() {
+        const tbody = document.getElementById('ngungPfRows');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="row-num"></td>
+            <td><input type="text" class="ngpf-name" placeholder="Họ tên"></td>
+            <td><input type="tel" class="ngpf-phone" placeholder="Số điện thoại"></td>
+            <td><select class="ngpf-reason">${REASON_OPTIONS}</select></td>
+            <td style="text-align: center;"><button type="button" class="btn btn-del" onclick="deleteRow(this, 'ngungPfRows')">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+        reindexRows('ngungPfRows');
+    }
+
+    // Cập nhật trường chuyển đổi: Chính sách trước và sau chuyển đổi
+    function addChuyenDoiPfRow() {
+        const tbody = document.getElementById('chuyenDoiPfRows');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="row-num"></td>
+            <td><input type="text" class="cdpf-name" placeholder="Họ tên tài xế"></td>
+            <td><input type="tel" class="cdpf-phone" placeholder="Số điện thoại"></td>
+            <td><select class="cdpf-prev-type">${VEHICLE_RENT_TYPES}</select></td>
+            <td><select class="cdpf-new-type">${PF_PARTNER_TYPES}</select></td>
+            <td style="text-align: center;"><button type="button" class="btn btn-del" onclick="deleteRow(this, 'chuyenDoiPfRows')">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+        reindexRows('chuyenDoiPfRows');
+    }
+
+    function addThamKhaoRow() {
+        const tbody = document.getElementById('thamKhaoRows');
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td class="row-num"></td>
+            <td><input type="text" class="tk-name" placeholder="Họ tên"></td>
+            <td><input type="tel" class="tk-phone" placeholder="Số điện thoại"></td>
+            <td><select class="tk-source">${SOURCE_OPTIONS}</select></td>
+            <td>
+                <select class="tk-note">
+                    <option value="">-- Chọn nhu cầu --</option>
+                    <option value="Tham khảo thuê xe máy điện">Tham khảo thuê xe máy điện</option>
+                    <option value="Tham khảo chính sách Platform xe xăng">Tham khảo chính sách Platform xe xăng</option>
+                    <option value="Tham khảo chạy Part-time">Tham khảo chạy Part-time</option>
+                    <option value="Tham khảo khác">Tham khảo khác</option>
+                </select>
+            </td>
+            <td style="text-align: center;"><button type="button" class="btn btn-del" onclick="deleteRow(this, 'thamKhaoRows')">Xóa</button></td>
+        `;
+        tbody.appendChild(tr);
+        reindexRows('thamKhaoRows');
+    }
+
+    function deleteRow(btn, tbodyId) {
+        btn.closest('tr').remove();
+        reindexRows(tbodyId);
+    }
+
+    function reindexRows(tbodyId) {
+        const rows = document.querySelectorAll(`#${tbodyId} tr`);
+        rows.forEach((row, index) => {
+            row.querySelector('.row-num').textContent = index + 1;
         });
-      }
     }
 
-    function isColliding(a, b) {
-      return (
-        a.x < b.x + b.width &&
-        a.x + a.width > b.x &&
-        a.y < b.y + b.height &&
-        a.y + a.height > b.y
-      );
-    }
+    addThueXeRow();
+    addTraXeRow();
+    addHopTacPfRow();
+    addNgungPfRow();
+    addChuyenDoiPfRow();
+    addThamKhaoRow();
 
-    function updatePlayer() {
-      if (keys["ArrowLeft"] || keys["KeyA"] || moveLeft) {
-        player.x -= player.speed;
-      }
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIuhlyv1-u0_7KrUWV8SzTI6UnX2HJFFPeo8iiPMJxJ4xct6emIqYygA-s_QwUcTo/exec';
 
-      if (keys["ArrowRight"] || keys["KeyD"] || moveRight) {
-        player.x += player.speed;
-      }
+    document.getElementById('branchReportForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
 
-      if (player.x < 0) player.x = 0;
-      if (player.x + player.width > canvas.width) {
-        player.x = canvas.width - player.width;
-      }
-    }
+        const submitBtn = document.querySelector('.btn-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Đang lưu báo cáo...';
 
-    function updateBullets() {
-      bullets.forEach(function (bullet) {
-        bullet.y -= bullet.speed;
-      });
+        const branch = document.getElementById('branch').value;
+        const reportDate = document.getElementById('reportDate').value;
+        const isZero = id => document.querySelector(`#box-${id} .zero-toggle input`).checked;
 
-      bullets = bullets.filter(function (bullet) {
-        return bullet.y + bullet.height > 0;
-      });
-    }
-
-    function updateEnemies() {
-      enemyTimer++;
-      if (enemyTimer > 60) {
-        createEnemy();
-        enemyTimer = 0;
-      }
-
-      enemies.forEach(function (enemy) {
-        enemy.y += enemy.speed;
-      });
-
-      enemies.forEach(function (enemy) {
-        if (enemy.y > canvas.height) {
-          enemy.dead = true;
+        // 1. Thuê xe
+        const thueXe = [];
+        if (!isZero('thueXe')) {
+            document.querySelectorAll('#thueXeRows tr').forEach(row => {
+                const name = row.querySelector('.tx-name').value.trim();
+                const phone = row.querySelector('.tx-phone').value.trim();
+                const source = row.querySelector('.tx-source').value;
+                const type = row.querySelector('.tx-type').value;
+                if (name || phone) thueXe.push({ name, phone, source, type });
+            });
         }
 
-        if (isColliding(enemy, player)) {
-          enemy.dead = true;
-          gameOver = true;
-          healthEl.textContent = "Dead";
-          createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
+        // 2. Trả xe
+        const traXe = [];
+        if (!isZero('traXe')) {
+            document.querySelectorAll('#traXeRows tr').forEach(row => {
+                const name = row.querySelector('.tra-name').value.trim();
+                const phone = row.querySelector('.tra-phone').value.trim();
+                const prevType = row.querySelector('.tra-prev-type').value;
+                const reason = row.querySelector('.tra-reason').value;
+                if (name || phone) traXe.push({ name, phone, prevType, reason });
+            });
         }
-      });
 
-      enemies = enemies.filter(function (enemy) {
-        return !enemy.dead;
-      });
-    }
+        // 3. Hợp tác Platform
+        const hopTacPf = [];
+        if (!isZero('hopTacPf')) {
+            document.querySelectorAll('#hopTacPfRows tr').forEach(row => {
+                const name = row.querySelector('.htpf-name').value.trim();
+                const phone = row.querySelector('.htpf-phone').value.trim();
+                const source = row.querySelector('.htpf-source').value;
+                const type = row.querySelector('.htpf-type').value;
+                if (name || phone) hopTacPf.push({ name, phone, source, type });
+            });
+        }
 
-    function checkBulletHits() {
-      bullets.forEach(function (bullet) {
-        enemies.forEach(function (enemy) {
-          if (isColliding(bullet, enemy)) {
-            bullet.dead = true;
-            enemy.dead = true;
-            score += 10;
-            scoreEl.textContent = score;
-            createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
-          }
-        });
-      });
+        // 4. Ngưng Platform
+        const ngungPf = [];
+        if (!isZero('ngungPf')) {
+            document.querySelectorAll('#ngungPfRows tr').forEach(row => {
+                const name = row.querySelector('.ngpf-name').value.trim();
+                const phone = row.querySelector('.ngpf-phone').value.trim();
+                const reason = row.querySelector('.ngpf-reason').value;
+                if (name || phone) ngungPf.push({ name, phone, reason });
+            });
+        }
 
-      bullets = bullets.filter(function (bullet) {
-        return !bullet.dead;
-      });
+        // 5. Chuyển đổi (TX Thuê xe -> Platform)
+        const chuyenDoiPf = [];
+        if (!isZero('chuyenDoiPf')) {
+            document.querySelectorAll('#chuyenDoiPfRows tr').forEach(row => {
+                const name = row.querySelector('.cdpf-name').value.trim();
+                const phone = row.querySelector('.cdpf-phone').value.trim();
+                const prevType = row.querySelector('.cdpf-prev-type').value;
+                const newType = row.querySelector('.cdpf-new-type').value;
+                if (name || phone) chuyenDoiPf.push({
+                    name,
+                    phone,
+                    source: "TX Thuê xe chuyển",
+                    chinhSachTruoc: prevType,
+                    chinhSachSau: newType
+                });
+            });
+        }
 
-      enemies = enemies.filter(function (enemy) {
-        return !enemy.dead;
-      });
-    }
+        // 6. Tham khảo chính sách
+        const thamKhao = [];
+        if (!isZero('thamKhao')) {
+            document.querySelectorAll('#thamKhaoRows tr').forEach(row => {
+                const name = row.querySelector('.tk-name').value.trim();
+                const phone = row.querySelector('.tk-phone').value.trim();
+                const source = row.querySelector('.tk-source').value;
+                const note = row.querySelector('.tk-note').value;
+                if (name || phone) thamKhao.push({ name, phone, source, note });
+            });
+        }
 
-    function updateParticles() {
-      particles.forEach(function (p) {
-        p.x += p.speedX;
-        p.y += p.speedY;
-        p.life--;
-      });
+        const payload = {
+            branch,
+            reportDate,
+            data: {
+                xe: {
+                    thueXe: { count: isZero('thueXe') ? 0 : thueXe.length, list: thueXe },
+                    traXe: { count: isZero('traXe') ? 0 : traXe.length, list: traXe }
+                },
+                platform: {
+                    hopTacPf: { count: isZero('hopTacPf') ? 0 : hopTacPf.length, list: hopTacPf },
+                    ngungPf: { count: isZero('ngungPf') ? 0 : ngungPf.length, list: ngungPf },
+                    chuyenDoiPf: { count: isZero('chuyenDoiPf') ? 0 : chuyenDoiPf.length, list: chuyenDoiPf }
+                },
+                thamKhaoChinhSach: { count: isZero('thamKhao') ? 0 : thamKhao.length, list: thamKhao }
+            }
+        };
 
-      particles = particles.filter(function (p) {
-        return p.life > 0;
-      });
-    }
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
 
-    function drawBackground() {
-      ctx.fillStyle = "#3f6212";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+            alert('Đã gửi báo cáo thành công!');
+            
+            document.getElementById('branchReportForm').reset();
+            document.getElementById('reportDate').valueAsDate = new Date();
+            
+            ['thueXe', 'traXe', 'hopTacPf', 'ngungPf', 'chuyenDoiPf', 'thamKhao'].forEach(sec => {
+                const box = document.getElementById(`box-${sec}`);
+                box.classList.remove('disabled-box');
+                box.querySelector('.btn-add').disabled = false;
+                document.getElementById(`${sec}Rows`).innerHTML = '';
+            });
 
-      ctx.fillStyle = "rgba(255,255,255,0.08)";
-      for (let i = 0; i < canvas.width; i += 80) {
-        ctx.fillRect(i, 0, 3, canvas.height);
-      }
-    }
+            addThueXeRow();
+            addTraXeRow();
+            addHopTacPfRow();
+            addNgungPfRow();
+            addChuyenDoiPfRow();
+            addThamKhaoRow();
+        } catch (err) {
+            console.error(err);
+            alert('Có lỗi xảy ra khi gửi báo cáo!');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Lưu Báo Cáo';
+        }
+    });
+</script>
 
-    function drawBullets() {
-      ctx.fillStyle = "#fde047";
-      bullets.forEach(function (bullet) {
-        ctx.fillRect(bullet.x, bullet.y, bullet.width, bullet.height);
-      });
-    }
-
-    function drawEnemies() {
-      enemies.forEach(function (enemy) {
-        drawTank(enemy, "#dc2626", "down");
-      });
-    }
-
-    function drawParticles() {
-      ctx.fillStyle = "#f97316";
-      particles.forEach(function (p) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-
-    function drawGameOver() {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.fillStyle = "white";
-      ctx.font = "48px Arial";
-      ctx.textAlign = "center";
-      ctx.fillText("GAME OVER", canvas.width / 2, canvas.height / 2 - 20);
-
-      ctx.font = "22px Arial";
-      ctx.fillText("Final Score: " + score, canvas.width / 2, canvas.height / 2 + 25);
-      ctx.fillText("Click Restart Game để chơi lại", canvas.width / 2, canvas.height / 2 + 60);
-    }
-
-    function gameLoop() {
-      drawBackground();
-
-      if (!gameOver) {
-        updatePlayer();
-        updateBullets();
-        updateEnemies();
-        checkBulletHits();
-        updateParticles();
-      }
-
-      drawTank(player, "#2563eb", "up");
-      drawBullets();
-      drawEnemies();
-      drawParticles();
-
-      if (gameOver) {
-        drawGameOver();
-      }
-
-      requestAnimationFrame(gameLoop);
-    }
-
-    function restartGame() {
-      player.x = canvas.width / 2 - 25;
-      bullets = [];
-      enemies = [];
-      particles = [];
-      score = 0;
-      health = 1;
-      gameOver = false;
-      enemyTimer = 0;
-      scoreEl.textContent = score;
-      healthEl.textContent = "Alive";
-    }
-
-    gameLoop();
-  </script>
 </body>
 </html>
