@@ -50,13 +50,13 @@
   <!-- Khu vực hiển thị kết quả -->
   <div id="resultBox" class="result-box">
     <div id="resultTitle" style="font-weight: 700;"></div>
-    <div id="resultCode" class="code-display"></div>
-    <div id="resultNote" class="note"></div>
-    <button id="btnRedeem" class="btn-success hidden" onclick="redeemCode()">Xác nhận dùng thẻ giảm giá</button>
+    <div id="resultCode" style="font-weight: 700;"></div>
+    <div id="resultNote" class="code-display"></div>
+    <button id="btnRedeem" class="btn-success hidden" onclick="redeemCode()">Xác nhận đã dùng</button>
   </div>
 
   <div class="hint">
-    * Lưu ý: Camera chỉ hoạt động khi mở trang qua giao thức HTTPS (hoặc localhost).
+    * Lưu ý: Mỗi mã chỉ dùng được 1 lần.
   </div>
 </div>
 
@@ -171,7 +171,7 @@
       if (data.status === "success") {
         resultBox.className = "result-box used";
         document.getElementById("resultTitle").textContent = data.message;
-        document.getElementById("resultNote").textContent = "Mã này hiện đã bị khóa, không thể dùng lại.";
+        document.getElementById("resultNote").textContent = "Mã này không thể dùng lại.";
         btnRedeem.classList.add("hidden");
       } else {
         alert(data.message);
@@ -180,7 +180,7 @@
       alert("Lỗi khi cập nhật mã!");
     } finally {
       btnRedeem.disabled = false;
-      btnRedeem.textContent = "Xác nhận dùng thẻ giảm giá";
+      btnRedeem.textContent = "Xác nhận đã dùng";
     }
   }
 
